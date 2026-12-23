@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRレビューを手伝ってくれる仕組み（やさしい説明）</title>
+<meta name="claude:search" content="エンジニア以外にも分かるように、PRレビューを半自動化する仕組みをやさしい言葉で説明する社内向けページ。レビューのお願いが来たらAIが先に下読みして指摘の下書きを用意し、人は中身を確認して採用や投稿を決めるだけ、という流れを、たとえ話・「AIがやること／あなたがやること」の対比・安全の約束・導入前後の比較で示す。専門用語やコマンドを使わない1枚の説明資料。">
+<style>
+  :root{
+    --ink:#20231f; --sub:#565b53; --line:#dcdbd2; --paper:#f7f6f1; --card:#ffffff;
+    --ai:#2f6f52; --ai-bg:#e8f1ec; --you:#8a5a1f; --you-bg:#f5ecdf; --accent:#2f4a63;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;
+    line-height:1.85;font-size:17px}
+  .wrap{max-width:820px;margin:0 auto;padding:44px 22px 80px}
+  header{margin-bottom:30px}
+  .kicker{display:inline-block;font-size:13px;color:#fff;background:var(--accent);
+    padding:3px 12px;border-radius:999px;letter-spacing:.04em}
+  h1{font-size:30px;line-height:1.35;margin:16px 0 10px}
+  .lead{font-size:18px;color:var(--sub);margin:0}
+  .lead b{color:var(--ink)}
+  h2{font-size:21px;margin:42px 0 14px}
+
+  .analogy{background:#fff;border:1px solid var(--line);border-left:6px solid var(--accent);
+    border-radius:10px;padding:18px 22px;margin-top:22px}
+  .analogy .h{font-weight:700;margin-bottom:4px}
+  .analogy p{margin:0;color:var(--sub);font-size:16.5px}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:6px}
+  @media(max-width:640px){.two{grid-template-columns:1fr}}
+  .card{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:20px 22px}
+  .card.ai{border-top:5px solid var(--ai)}
+  .card.you{border-top:5px solid var(--you)}
+  .card h3{margin:0 0 4px;font-size:18px}
+  .card.ai h3{color:var(--ai)} .card.you h3{color:var(--you)}
+  .card .sub{font-size:13.5px;color:#8a8f86;margin-bottom:10px}
+  .card ol{margin:0;padding-left:22px}
+  .card li{margin:9px 0;font-size:16.5px}
+
+  .safe{background:#fbf5e9;border:1px solid #ecdcb6;border-radius:12px;padding:6px 22px 14px}
+  .safe li{margin:10px 0;font-size:16.5px}
+  .safe li b{color:#6b5320}
+
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:640px){.ba{grid-template-columns:1fr}}
+  .ba .card .lab{font-size:13px;font-weight:700;letter-spacing:.06em;color:#8a8f86}
+  .ba .card.before{background:#f3f2ee}
+  .ba .card p{margin:8px 0 0;font-size:16px}
+
+  .start{background:var(--ai-bg);border:1px solid #cfe2d7;border-radius:12px;padding:18px 22px}
+  .start p{margin:0;font-size:16.5px}
+  .start .q{font-weight:700;color:var(--ai)}
+
+  .kicker-note{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);
+    color:#8a8f86;font-size:14px}
+  .big{font-size:19px;color:var(--ink);font-weight:700;margin:26px 0 0;text-align:center;
+    padding:18px;background:#fff;border:1px dashed var(--line);border-radius:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="kicker">社内向け・やさしい説明</span>
+  <h1>PRレビューを手伝ってくれる仕組み</h1>
+  <p class="lead">レビューのお願いが来たら、AI が先に<b>“下読み”</b>して「ここを見てほしい」という<b>下書き</b>を用意します。あなたは中身を確認して、<b>OK か／直してほしいか</b>を決めて送るだけ。</p>
+</header>
+
+<div class="analogy">
+  <div class="h">たとえると</div>
+  <p>新人アシスタントが、会議資料を先に読んで<b>付箋を貼っておいてくれる</b>イメージです。あなたは付箋を見て「採用する／しない」を決めるだけ。読む負担が減り、判断に集中できます。</p>
+</div>
+
+<h2>役割分担</h2>
+<div class="two">
+  <div class="card ai">
+    <h3>AI がやること</h3>
+    <div class="sub">下読みと下書きまで</div>
+    <ol>
+      <li>自分あてのレビュー依頼を見つける</li>
+      <li>変更の中身を読む</li>
+      <li>「ここは直したほうがいい」「ここは確認したい」を<b>下書き</b>にする</li>
+      <li>大事な変更には「<b>人が必ず見てね</b>」と印をつける</li>
+    </ol>
+  </div>
+  <div class="card you">
+    <h3>あなたがやること</h3>
+    <div class="sub">決めて、送る</div>
+    <ol>
+      <li>下書きを<b>確認</b>する</li>
+      <li>採用するか・直してもらうかを<b>決める</b></li>
+      <li>GitHub に<b>送る／承認する</b></li>
+    </ol>
+  </div>
+</div>
+
+<h2>安全のお約束</h2>
+<div class="safe">
+  <ul>
+    <li><b>AI が勝手に送ったり承認したりしません。</b>送る・承認する・取り込む（マージ）のは、必ず人です。</li>
+    <li><b>大事な変更は「人が必ず見てください」と出ます。</b>お金のやりとり・ログイン・データベースなどは、AI の下読みだけで済ませません。</li>
+    <li><b>社内の秘密は読みません。</b>パスワードなどの秘密情報には触れません。</li>
+    <li><b>書いてある指示に乗っ取られません。</b>変更やコメントの中に紛れた“AIへの指示”には従わない作りになっています。</li>
+  </ul>
+</div>
+
+<h2>導入する前と後</h2>
+<div class="ba">
+  <div class="card before">
+    <div class="lab">これまで</div>
+    <p>依頼に気づいたら、変更を全部自分で読んで、指摘を一から書く。読む量が増えるほど見落としやムラが出やすい。</p>
+  </div>
+  <div class="card">
+    <div class="lab">これから</div>
+    <p>下読み済みの<b>下書きから</b>確認を始める。あなたは「採用の判断」と「送ること」に集中できる。</p>
+  </div>
+</div>
+
+<h2>使い始めるには</h2>
+<div class="start">
+  <p>次に Claude Code を立ち上げたときから使えます。難しい設定はいりません ――<br>
+  <span class="q">「このPRをレビューして」</span>と頼むだけ。下書きが画面に出てきます。</p>
+</div>
+
+<div class="big">最後に決めるのは、いつもあなたです。<br>AI は“下読み”のお手伝いまで。</div>
+
+<p class="kicker-note">このページは「使うと何がどうなるか」をやさしく説明したものです。実際の指摘の内容は、変更ごとに変わります。／ 仕組みの名前：pr-review（一次レビューの半自動化）</p>
+</div>
+</body>
+</html>
